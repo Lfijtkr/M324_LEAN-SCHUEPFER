@@ -7,7 +7,7 @@ on:
       prompt:
         description: "Prompt to send to the model"
         required: true
-        default: "In two sentences, explain what a CI/CD pipeline is."
+        default: "How old am I?"
 
 # Least privilege: read the repo, call GitHub Models.
 permissions:
