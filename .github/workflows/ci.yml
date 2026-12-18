@@ -1,6 +1,9 @@
 name: Exercise 2 Quality Checks
 
 on:
+  push:
+    branches:
+      - main
   pull_request:
     branches:
       - main
@@ -38,6 +41,28 @@ jobs:
 
       - name: Run Mocha unit tests
         run: npm test
+
+      - name: Test Docker publishing logic
+        run: bash ./scripts/test-docker-publish.sh
+
+  docker:
+    name: Build and publish Docker image
+    needs: exercise_quality
+    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build and publish image
+        env:
+          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ github.event_name == 'push' && secrets.DOCKERHUB_TOKEN || '' }}
+          EVENT_NAME: ${{ github.event_name }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: bash ./scripts/docker-publish.sh
 
   weekly_docs:
     name: Review exercise documentation
