@@ -6,7 +6,7 @@
   "scripts": {
     "lint": "eslint \"Exercise 2\"",
     "format:check": "prettier --check \"Exercise 2\"",
-    "test": "mocha \"Exercise 2/**/*.test.js\""
+    "test": "mocha \"Exercise 2/**/*.test.js\" --ignore \"Exercise 2/node_modules/**\""
   },
   "repository": {
     "type": "git",

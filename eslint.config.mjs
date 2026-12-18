@@ -19,6 +19,10 @@ export default defineConfig([
     languageOptions: { sourceType: "commonjs", globals: globals.node },
   },
   {
+    files: ["Exercise 2/Index.js"],
+    rules: { "no-console": ["error", { allow: ["log"] }] },
+  },
+  {
     files: ["Exercise 2/**/*.test.js"],
     languageOptions: { globals: globals.mocha },
   },

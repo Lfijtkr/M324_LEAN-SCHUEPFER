@@ -1,0 +1,9 @@
+{
+  "name": "m324-exercise-2-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
